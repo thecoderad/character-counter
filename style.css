@@ -1,0 +1,95 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #0d1117; /* Dark background */
+    color: #e6edf3; /* Light text */
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    background-color: #161b22;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.4); /* Cyan glow */
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 1s ease-out;
+}
+
+h1 {
+    color: #00bcd4; /* Futuristic blue */
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+textarea {
+    width: 400px;
+    height: 150px;
+    padding: 15px;
+    border: 2px solid #00bcd4;
+    border-radius: 8px;
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-size: 1.1em;
+    resize: none;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+textarea:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+}
+
+.counter {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: #90caf9; /* Lighter blue for counter */
+    text-shadow: 0 0 8px rgba(144, 202, 249, 0.4);
+}
+
+#charCount {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #00e5ff;
+    transition: transform 0.2s ease-out;
+    display: inline-block;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes charCountChange {
+    0% { transform: scale(1); color: #00e5ff; }
+    50% { transform: scale(1.2); color: #e5ff00; } /* Briefly yellow */
+    100% { transform: scale(1); color: #00e5ff; }
+}
+
+/* Background particles - conceptual */
+.particle {
+    position: absolute;
+    background-color: rgba(0, 255, 255, 0.3); /* Cyan particles */
+    border-radius: 50%;
+    animation: floatAndFade 15s infinite ease-in-out;
+    pointer-events: none;
+    opacity: 0;
+}
+
+@keyframes floatAndFade {
+    0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+    25% { opacity: 1; }
+    50% { transform: translateY(-100vh) translateX(50vw) scale(1); opacity: 0.7; }
+    75% { opacity: 0.5; }
+    100% { transform: translateY(-200vh) translateX(100vw) scale(0); opacity: 0; }
+}
